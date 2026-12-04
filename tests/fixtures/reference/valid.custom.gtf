@@ -1,0 +1,10 @@
+I	synthetic	gene	100	500	.	+	.	gene_id "G001";
+I	synthetic	transcript	100	500	.	+	.	gene_id "G001"; transcript_id "T001";
+I	synthetic	exon	100	200	.	+	.	gene_id "G001"; transcript_id "T001";
+I	synthetic	exon	300	500	.	+	.	gene_id "G001"; transcript_id "T001";
+I	synthetic	five_prime_UTR	100	109	.	+	.	gene_id "G001"; transcript_id "T001";
+I	synthetic	CDS	110	200	.	+	0	gene_id "G001"; transcript_id "T001";
+I	synthetic	CDS	300	500	.	+	2	gene_id "G001"; transcript_id "T001";
+I	synthetic	gene	600	900	.	-	.	gene_id "G002";
+I	synthetic	transcript	600	900	.	-	.	gene_id "G002"; transcript_id "T002";
+I	synthetic	exon	600	900	.	-	.	gene_id "G002"; transcript_id "T002";

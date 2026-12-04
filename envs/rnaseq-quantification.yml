@@ -1,0 +1,9 @@
+name: rnaseq-quantification
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  - subread=2.1.1

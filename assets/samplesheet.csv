@@ -1,0 +1,10 @@
+sample,fastq_1,fastq_2,condition,pH,CO2_percent
+SRR9336468,1M_SRR9336468_1.fastq.gz,1M_SRR9336468_2.fastq.gz,control,5,0.04
+SRR9336469,1M_SRR9336469_1.fastq.gz,1M_SRR9336469_2.fastq.gz,control,5,0.04
+SRR9336470,1M_SRR9336470_1.fastq.gz,1M_SRR9336470_2.fastq.gz,control,5,0.04
+SRR9336471,1M_SRR9336471_1.fastq.gz,1M_SRR9336471_2.fastq.gz,high_co2,5,50
+SRR9336472,1M_SRR9336472_1.fastq.gz,1M_SRR9336472_2.fastq.gz,high_co2,5,50
+SRR9336473,1M_SRR9336473_1.fastq.gz,1M_SRR9336473_2.fastq.gz,high_co2,5,50
+SRR9336474,1M_SRR9336474_1.fastq.gz,1M_SRR9336474_2.fastq.gz,low_ph,3,0.04
+SRR9336475,1M_SRR9336475_1.fastq.gz,1M_SRR9336475_2.fastq.gz,low_ph,3,0.04
+SRR9336476,1M_SRR9336476_1.fastq.gz,1M_SRR9336476_2.fastq.gz,low_ph,3,0.04

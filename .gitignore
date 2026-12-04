@@ -1,0 +1,75 @@
+# ============================================================
+# RNA-seq project - Git exclusions
+# ============================================================
+
+# Biological input data
+/data/
+
+# Generated analysis results
+/results/
+/results_nextflow/
+
+# Nextflow runtime and cache
+/work/
+.nextflow*
+.nf-test/
+
+# Local archives
+/archive/
+
+# Generated execution reports
+/*_execution_report.html
+/*_timeline.html
+/*_dag.html
+/*_trace.tsv
+
+# Sequencing files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.cram
+*.crai
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+
+# Local environments
+/.conda/
+/.venv/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Synthetic test fixtures
+!/tests/fixtures/fastq/*.fastq
+!/tests/fixtures/fastq/*.fastq.gz
+
+# Generated test results
+/test_results/
+# nf-test generated logs and reports
+.nf-test.log*
+/nf-test-report.xml

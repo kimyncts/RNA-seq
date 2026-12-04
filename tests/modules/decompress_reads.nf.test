@@ -1,0 +1,72 @@
+nextflow_process {
+
+    name "Test DECOMPRESS_READS"
+
+    script "../../modules/local/decompress_reads.nf"
+
+    process "DECOMPRESS_READS"
+
+    test("Decompress valid paired-end FASTQ files") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    tuple(
+                        "synthetic",
+                        file("${projectDir}/tests/fixtures/fastq/test_R1.fastq.gz"),
+                        file("${projectDir}/tests/fixtures/fastq/test_R2.fastq.gz")
+                    )
+                )
+                """
+            }
+        }
+
+        then {
+
+            assert process.success
+
+            assert process.out.reads.size() == 1
+
+            def result = process.out.reads[0]
+
+            assert result[0] == "synthetic"
+
+            assert path(result[1]).exists()
+            assert path(result[2]).exists()
+
+            assert path(result[1]).text ==
+                path("${projectDir}/tests/fixtures/fastq/test_R1.fastq").text
+
+            assert path(result[2]).text ==
+                path("${projectDir}/tests/fixtures/fastq/test_R2.fastq").text
+        }
+    }
+
+    test("Reject invalid gzip input") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    tuple(
+                        "invalid",
+                        file("${projectDir}/tests/fixtures/fastq/invalid.fastq.gz"),
+                        file("${projectDir}/tests/fixtures/fastq/test_R2.fastq.gz")
+                    )
+                )
+                """
+            }
+        }
+
+        then {
+
+        assert process.failed
+        assert process.exitStatus != 0
+
+        assert process.errorReport.contains(
+            "not in gzip format"
+        )
+    }
+    }
+}

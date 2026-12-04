@@ -1,0 +1,132 @@
+nextflow_process {
+
+    name "Test GFF3_TO_GTF"
+
+    script "../../modules/local/gff3_to_gtf.nf"
+
+    process "GFF3_TO_GTF"
+
+    test("Preserve annotation structure and identifiers") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/valid.gff3")
+                )
+
+                input[1] = channel.of(
+                    file("${projectDir}/scripts/05_gff3_to_gtf.py")
+                )
+                """
+            }
+        }
+
+        then {
+
+            assert process.success
+
+            assert process.out.gtf.size() == 1
+            assert process.out.log.size() == 1
+
+            def gtf = path(process.out.gtf[0])
+
+            assert gtf.exists()
+
+            def records = gtf.text.readLines().collect {
+                it.split("\t")
+            }
+
+            assert records.size() == 10
+
+            assert records.every {
+                it.size() == 9
+            }
+
+            def feature_counts = records.countBy {
+                it[2]
+            }
+
+            assert feature_counts == [
+                gene: 2,
+                transcript: 2,
+                exon: 3,
+                CDS: 2,
+                five_prime_UTR: 1
+            ]
+
+            def expected = path(
+                "${projectDir}/tests/fixtures/reference/valid.custom.gtf"
+            ).text.readLines().collect {
+                it.split("\t")
+            }
+
+            assert records.collect {
+                it.take(8)
+            } == expected.collect {
+                it.take(8)
+            }
+
+            records.eachWithIndex { record, i ->
+
+                def attributes = expected[i][8].split(";")
+
+                attributes.each { attribute ->
+
+                    if (attribute.trim()) {
+
+                        assert record[8].contains(
+                            attribute.trim() + ";"
+                        )
+                    }
+                }
+            }
+
+            def transposable_exon = records.find {
+                it[2] == "exon" &&
+                it[8].contains('gene_id "G002";')
+            }
+
+            assert transposable_exon != null
+
+            assert transposable_exon[8].contains(
+                'transcript_id "T002";'
+            )
+
+            assert transposable_exon[8].contains(
+                'gene_biotype "transposable_element";'
+            )
+
+            assert path(
+                process.out.log[0]
+            ).text.contains("Conversion completed")
+        }
+    }
+
+    test("Reject unknown transcript parent") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/invalid.gff3")
+                )
+
+                input[1] = channel.of(
+                    file("${projectDir}/scripts/05_gff3_to_gtf.py")
+                )
+                """
+            }
+        }
+
+        then {
+
+        assert process.failed
+        assert process.exitStatus != 0
+
+        assert process.errorReport.contains(
+            "Unknown transcript: transcript:UNKNOWN"
+        )
+    }
+    }
+}

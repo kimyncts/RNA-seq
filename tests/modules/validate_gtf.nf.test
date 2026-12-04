@@ -1,0 +1,109 @@
+nextflow_process {
+
+    name "Test VALIDATE_GTF"
+
+    script "../../modules/local/validate_gtf.nf"
+
+    process "VALIDATE_GTF"
+
+    test("Accept structurally equivalent annotation") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/valid.gff3")
+                )
+
+                input[1] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/valid.custom.gtf")
+                )
+
+                input[2] = channel.of(
+                    file("${projectDir}/scripts/06_validate_gtf.py")
+                )
+                """
+            }
+        }
+
+        then {
+
+            assert process.success
+
+            assert process.out.gtf.size() == 1
+            assert process.out.report.size() == 1
+
+            def report = path(
+                process.out.report[0]
+            ).text
+
+            assert report.contains(
+                "Original annotations: 10"
+            )
+
+            assert report.contains(
+                "Converted annotations: 10"
+            )
+
+            assert report.contains(
+                "Identical annotations: 10"
+            )
+
+            assert report.contains(
+                "Missing annotations: 0"
+            )
+
+            assert report.contains(
+                "Unexpected annotations: 0"
+            )
+
+            assert report.contains(
+                "VALIDATION PASSED"
+            )
+
+            assert path(process.out.gtf[0]).text ==
+                path(
+                    "${projectDir}/tests/fixtures/reference/valid.custom.gtf"
+                ).text
+        }
+    }
+
+    test("Reject modified exon coordinates") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/valid.gff3")
+                )
+
+                input[1] = channel.of(
+                    file("${projectDir}/tests/fixtures/reference/invalid.custom.gtf")
+                )
+
+                input[2] = channel.of(
+                    file("${projectDir}/scripts/06_validate_gtf.py")
+                )
+                """
+            }
+        }
+
+        then {
+
+        assert process.failed
+        assert process.exitStatus != 0
+
+        assert process.errorReport.contains(
+            "Missing annotations: 1"
+        )
+
+        assert process.errorReport.contains(
+            "Unexpected annotations: 1"
+        )
+
+        assert process.errorReport.contains(
+            "VALIDATION FAILED"
+        )
+    }
+    }
+}

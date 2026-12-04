@@ -1,0 +1,13 @@
+##gff-version 3
+##sequence-region I 1 1000
+I	synthetic	chromosome	1	1000	.	.	.	ID=chromosome:I
+I	synthetic	gene	100	500	.	+	.	ID=gene:G001;gene_id=G001;biotype=protein_coding
+I	synthetic	mRNA	100	500	.	+	.	ID=transcript:T001;Parent=gene:G001;transcript_id=T001;biotype=protein_coding
+I	synthetic	exon	100	200	.	+	.	ID=exon:E001;Parent=transcript:T001
+I	synthetic	exon	300	500	.	+	.	ID=exon:E002;Parent=transcript:T001
+I	synthetic	five_prime_UTR	100	109	.	+	.	Parent=transcript:T001
+I	synthetic	CDS	110	200	.	+	0	Parent=transcript:T001
+I	synthetic	CDS	300	500	.	+	2	Parent=transcript:T001
+I	synthetic	transposable_element_gene	600	900	.	-	.	ID=gene:G002;gene_id=G002;biotype=transposable_element
+I	synthetic	transposable_element	600	900	.	-	.	ID=transcript:T002;Parent=gene:G002;transcript_id=T002;biotype=transposable_element
+I	synthetic	exon	600	900	.	-	.	ID=exon:E003;Parent=transcript:T002

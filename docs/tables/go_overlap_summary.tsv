@@ -1,0 +1,7 @@
+"direction"	"ontology"	"high_co2_total"	"low_ph_total"	"high_co2_only"	"shared"	"low_ph_only"	"union"	"jaccard"
+"up"	"BP"	52	125	27	25	100	152	0.164473684210526
+"up"	"MF"	8	30	6	2	28	36	0.0555555555555556
+"up"	"CC"	0	20	0	0	20	20	0
+"down"	"BP"	7	22	2	5	17	24	0.208333333333333
+"down"	"MF"	0	8	0	0	8	8	0
+"down"	"CC"	5	7	5	0	7	12	0

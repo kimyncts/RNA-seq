@@ -1,0 +1,106 @@
+name: RNA-seq Pipeline CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  validation:
+
+    name: Pipeline validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        shell: bash -el {0}
+
+    env:
+      NXF_VER: "26.04.4"
+      NF_TEST_VERSION: "0.9.3"
+
+    steps:
+
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Java
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # 3. Install Conda
+      - name: Set up Miniforge
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: ci-base
+          python-version: "3.12"
+          auto-activate-base: false
+          channel-priority: strict
+
+      # 4. Install Nextflow and nf-test
+      - name: Install workflow testing tools
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          cd "$HOME/.local/bin"
+
+          curl -fsSL https://get.nextflow.io | bash
+
+          curl -fsSL https://get.nf-test.com \
+            | bash -s "$NF_TEST_VERSION"
+
+          chmod +x nextflow nf-test
+
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # 5. Verify software versions
+      - name: Verify software versions
+        run: |
+          java -version
+          python --version
+          conda --version
+          nextflow -version
+          nf-test version
+
+      # 6. Validate sample metadata
+      - name: Run Python unit tests
+        run: |
+          python -m unittest discover \
+            -s tests \
+            -p "test_*.py" \
+            -v
+
+      # 7. Validate Nextflow syntax
+      - name: Lint Nextflow pipeline
+        env:
+          NXF_SYNTAX_PARSER: v2
+        run: |
+          nextflow lint main.nf
+
+      # 8. Test Nextflow modules
+      - name: Run nf-test module tests
+        env:
+          NXF_SYNTAX_PARSER: v1
+        run: |
+          nf-test test \
+            --profile ci \
+            --ci \
+            --junitxml nf-test-report.xml
+
+      # 9. Preserve test report
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nf-test-report
+          path: nf-test-report.xml
+          if-no-files-found: warn

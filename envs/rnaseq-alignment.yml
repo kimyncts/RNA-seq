@@ -1,0 +1,11 @@
+name: rnaseq-alignment
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  - samtools=1.21
+  - star=2.7.11b
+  - gffread=0.12.7
