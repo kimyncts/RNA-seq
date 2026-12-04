@@ -1,5 +1,6 @@
 # RNA-seq — Reproducible Transcriptomic Analysis Pipeline
 
+[![RNA-seq Pipeline CI](https://github.com/kimyncts/RNA-seq/actions/workflows/ci.yml/badge.svg)](https://github.com/kimyncts/RNA-seq/actions/workflows/ci.yml)
 ![Nextflow](https://img.shields.io/badge/Nextflow-26.04.4-23AA62)
 ![R](https://img.shields.io/badge/R-4.4.3-276DC3)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB)
