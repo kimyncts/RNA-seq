@@ -628,7 +628,7 @@ Java 21 is used for compatibility with the testing framework.
 
 The legacy Nextflow syntax parser is enabled specifically for nf-test-generated workflows. The production pipeline remains compatible with the strict syntax parser.
 
-Local validation has been completed. Remote CI validation and complete Linux execution remain to be established.
+Local validation and remote GitHub Actions CI validation have been successfully completed. Full pipeline execution on Linux remains to be validated.
 
 ## 14. Study limitations
 

@@ -398,7 +398,7 @@ A GitHub Actions workflow is configured to perform:
 
 The CI workflow targets Ubuntu 24.04 and Java 21.
 
-Local tests have passed successfully. Remote Linux CI validation is pending.
+Local and remote CI tests passed successfully on Ubuntu 24.04. Full pipeline execution on Linux remains to be validated.
 
 ## Documentation
 
